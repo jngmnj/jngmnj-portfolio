@@ -10,11 +10,13 @@ import {
   LuLayoutTemplate,
   LuPenTool,
   LuSearch,
+  LuServer,
 } from 'react-icons/lu';
 
 // 문구는 locale, 아이콘은 코드에서 순서대로 붙인다(번역 파일에 컴포넌트를 넣지 않기 위해).
 const ICONS: IconType[] = [
   LuCode,
+  LuServer,
   LuPenTool,
   LuLayoutTemplate,
   LuDatabase,
