@@ -12,12 +12,22 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   try {
-    const snapshot = await getAdminDb().collection('projects').get();
+    const db = getAdminDb();
+    const [snapshot, privateSnapshot] = await Promise.all([
+      db.collection('projects').get(),
+      db.collection('projectPrivate').get(),
+    ]);
+    const privateById = new Map(
+      privateSnapshot.docs.map((doc) => [doc.id, doc.data()])
+    );
     const projects = snapshot.docs.map((doc) => {
       const data = doc.data();
+      const privateData = privateById.get(doc.id);
       return {
         ...data,
         id: doc.id,
+        realTitle: privateData?.realTitle ?? '',
+        memo: privateData?.memo ?? '',
         isPublic: data.isPublic !== false,
         createdAt: data.createdAt instanceof Timestamp
           ? { seconds: data.createdAt.seconds, nanoseconds: data.createdAt.nanoseconds }

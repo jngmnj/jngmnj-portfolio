@@ -226,6 +226,11 @@ export default function ProjectList({ onEdit }: ProjectListProps) {
                 </span>
               )}
             </div>
+            {project.realTitle && (
+              <p className="mt-1 text-xs [overflow-wrap:anywhere] break-keep text-gray-500">
+                실제명: {project.realTitle}
+              </p>
+            )}
             <p className="mt-1 line-clamp-2 text-sm leading-6 [overflow-wrap:anywhere] break-keep text-gray-600">
               {project.description}
             </p>

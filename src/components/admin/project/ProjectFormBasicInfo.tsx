@@ -24,6 +24,21 @@ export default function ProjectFormBasicInfo() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
+        <FormField
+          name="realTitle"
+          label="실제 프로젝트명 (비공개)"
+          optional
+          placeholder="관리자에게만 보이는 실제 이름"
+        />
+        <FormField
+          name="memo"
+          label="메모 (비공개)"
+          optional
+          placeholder="관리자에게만 보이는 메모"
+        />
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-2">
         <FormTextarea
           name="description"
           label="요약 설명"
