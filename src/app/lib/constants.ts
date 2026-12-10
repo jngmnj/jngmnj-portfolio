@@ -84,10 +84,7 @@ export const TECH_STACK_CATEGORIES = [
 
 // Project Categories
 export const PROJECT_CATEGORIES = [
-  'Web Development',
-  'Mobile Development',
-  'Desktop Application',
-  'DESIGN',
+  '프론트엔드',
   '풀스택',
-  'Other',
+  '디자인',
 ] as const;

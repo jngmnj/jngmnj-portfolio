@@ -143,9 +143,9 @@ export default function ProjectDetailModal({
                     />
                   </div>
                   <div className="min-w-0">
-                    {formatProjectCategories(project.category) && (
+                    {formatProjectCategories(project.category, i18n.language) && (
                       <span className="mb-3 inline-block max-w-full rounded-lg bg-gray-100 px-3 py-1 text-xs font-semibold tracking-wide [overflow-wrap:anywhere] break-keep text-gray-600">
-                        {formatProjectCategories(project.category)}
+                        {formatProjectCategories(project.category, i18n.language)}
                       </span>
                     )}
                     <h1
