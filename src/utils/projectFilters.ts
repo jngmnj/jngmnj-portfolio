@@ -1,4 +1,5 @@
 import type { FirebaseProject } from '@/types';
+import { getProjectCategories } from './projectCategory';
 import type { ProjectSort } from './projectSort';
 
 export interface ProjectFilters {
@@ -74,7 +75,10 @@ export function filterProjects(
     return (
       (!query ||
         fields.some((field) => normalize(field ?? '').includes(query))) &&
-      (!category || normalize(project.category ?? '') === category) &&
+      (!category ||
+        getProjectCategories(project.category).some(
+          (value) => normalize(value) === category
+        )) &&
       (!technologies.length ||
         technologies.some((value) => tech.includes(value)))
     );
@@ -105,7 +109,9 @@ export function getProjectFilterOptions(
       );
   };
   return {
-    categories: options(projects.map((project) => project.category ?? '')),
+    categories: options(
+      projects.flatMap((project) => getProjectCategories(project.category))
+    ),
     technologies: options(
       projects.flatMap((project) => project.technologies ?? [])
     ),

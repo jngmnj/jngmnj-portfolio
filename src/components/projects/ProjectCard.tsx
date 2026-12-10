@@ -1,6 +1,7 @@
 'use client';
 
 import { FirebaseProject } from '@/types';
+import { formatProjectCategories } from '@/utils/projectCategory';
 import { getProjectDescription, getProjectTitle } from '@/utils/projectLocale';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
@@ -79,7 +80,7 @@ const ProjectCard = ({ project, openModal, href }: ProjectCardProps) => {
       <div className="flex flex-1 flex-col px-4 pt-2 pb-4 sm:px-5 sm:pb-5">
         <div className="mb-2 flex items-center gap-3">
           <span className="max-w-44 truncate text-[11px] font-semibold tracking-[0.08em] text-gray-400 uppercase">
-            {project.category}
+            {formatProjectCategories(project.category)}
           </span>
         </div>
 

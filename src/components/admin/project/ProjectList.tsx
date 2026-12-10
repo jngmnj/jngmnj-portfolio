@@ -4,6 +4,7 @@ import Button from '@/components/common/Button';
 import { FirebaseProject } from '@/types';
 import { ProjectSort, sortProjects } from '@/utils/projectSort';
 import { useLocale } from '@/utils/useLocale';
+import { formatProjectCategories } from '@/utils/projectCategory';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
@@ -217,7 +218,7 @@ export default function ProjectList({ onEdit }: ProjectListProps) {
                 {project.title}
               </h3>
               <span className="rounded-lg bg-gray-100 px-2 py-1 text-xs font-medium [overflow-wrap:anywhere] break-keep text-gray-600">
-                {project.category}
+                {formatProjectCategories(project.category)}
               </span>
               {project.isPublic === false && (
                 <span className="rounded-lg bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">
