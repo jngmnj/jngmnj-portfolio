@@ -59,6 +59,10 @@ export type FirebaseProject = {
   isPublic?: boolean;
   title: string;
   titleEn?: string;
+  /** Admin-only. Stored in projectPrivate, never exposed publicly. */
+  realTitle?: string;
+  /** Admin-only internal memo. Stored in projectPrivate. */
+  memo?: string;
   description: string;
   descriptionEn?: string;
   image: string;

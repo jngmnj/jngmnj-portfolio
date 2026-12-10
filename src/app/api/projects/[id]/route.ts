@@ -34,6 +34,8 @@ export async function PUT(
     const githubUrl = formData.get('githubUrl') as string;
     const liveUrl = formData.get('liveUrl') as string;
     const categories = parseCategoryInput(formData.get('category'));
+    const realTitle = formData.get('realTitle');
+    const memo = formData.get('memo');
     const detail = formData.get('detail') as string;
 
     const technologiesArray = parseJsonField<string[]>(
@@ -64,7 +66,20 @@ export async function PUT(
       updatedAt: updatedAtTimestamp,
     };
 
-    await getAdminDb().collection('projects').doc(id).update(projectUpdate);
+    const db = getAdminDb();
+    await db.collection('projects').doc(id).update(projectUpdate);
+    if (typeof realTitle === 'string' || typeof memo === 'string') {
+      await db
+        .collection('projectPrivate')
+        .doc(id)
+        .set(
+          {
+            ...(typeof realTitle === 'string' ? { realTitle } : {}),
+            ...(typeof memo === 'string' ? { memo } : {}),
+          },
+          { merge: true }
+        );
+    }
 
     return NextResponse.json({
       id,
@@ -89,7 +104,9 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    await getAdminDb().collection('projects').doc(id).delete();
+    const db = getAdminDb();
+    await db.collection('projects').doc(id).delete();
+    await db.collection('projectPrivate').doc(id).delete();
 
     return NextResponse.json({
       id,

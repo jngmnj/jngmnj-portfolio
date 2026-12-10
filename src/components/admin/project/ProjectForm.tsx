@@ -33,6 +33,8 @@ export default function ProjectForm({
       isPublic: editingProject?.isPublic !== false,
       title: editingProject?.title || '',
       titleEn: editingProject?.titleEn || '',
+      realTitle: editingProject?.realTitle || '',
+      memo: editingProject?.memo || '',
       description: editingProject?.description || '',
       descriptionEn: editingProject?.descriptionEn || '',
       image: editingProject?.image || '',
@@ -76,6 +78,8 @@ export default function ProjectForm({
       formDataToSend.append('isPublic', String(data.isPublic !== false));
       formDataToSend.append('title', data.title || '');
       formDataToSend.append('titleEn', data.titleEn || '');
+      formDataToSend.append('realTitle', data.realTitle || '');
+      formDataToSend.append('memo', data.memo || '');
       formDataToSend.append('description', data.description || '');
       formDataToSend.append('descriptionEn', data.descriptionEn || '');
       formDataToSend.append('image', data.image || '');
