@@ -85,5 +85,7 @@ export const PROJECT_CATEGORIES = [
   'Web Development',
   'Mobile Development',
   'Desktop Application',
+  'DESIGN',
+  '풀스택',
   'Other',
 ] as const;

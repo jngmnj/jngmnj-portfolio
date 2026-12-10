@@ -65,7 +65,8 @@ export type FirebaseProject = {
   technologies: string[];
   githubUrl: string;
   liveUrl?: string;
-  category: string;
+  /** 단일 문자열(기존 데이터) 또는 복수 카테고리 배열 */
+  category: string | string[];
   detail?: {
     overview: string;
     overviewEn?: string;
