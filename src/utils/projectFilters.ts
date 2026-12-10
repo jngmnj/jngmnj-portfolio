@@ -1,5 +1,5 @@
 import type { FirebaseProject } from '@/types';
-import { getProjectCategories } from './projectCategory';
+import { getCategoryLabel, getProjectCategories } from './projectCategory';
 import type { ProjectSort } from './projectSort';
 
 export interface ProjectFilters {
@@ -93,11 +93,14 @@ export function getProjectFilterOptions(
   projects: FirebaseProject[],
   locale: string
 ) {
-  const options = (values: string[]): FilterOption[] => {
+  const options = (
+    values: string[],
+    toLabel: (value: string) => string = (value) => value
+  ): FilterOption[] => {
     const entries = new Map<string, string>();
     values.forEach((value) => {
       const key = normalize(value);
-      if (key && !entries.has(key)) entries.set(key, value.trim());
+      if (key && !entries.has(key)) entries.set(key, toLabel(value.trim()));
     });
     return [...entries]
       .map(([value, label]) => ({ value, label }))
@@ -110,7 +113,8 @@ export function getProjectFilterOptions(
   };
   return {
     categories: options(
-      projects.flatMap((project) => getProjectCategories(project.category))
+      projects.flatMap((project) => getProjectCategories(project.category)),
+      (value) => getCategoryLabel(value, locale)
     ),
     technologies: options(
       projects.flatMap((project) => project.technologies ?? [])

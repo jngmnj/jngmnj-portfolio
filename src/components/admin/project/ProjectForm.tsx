@@ -43,7 +43,7 @@ export default function ProjectForm({
       liveUrl: editingProject?.liveUrl || '',
       category: getProjectCategories(editingProject?.category).length
         ? getProjectCategories(editingProject?.category)
-        : ['Web Development'],
+        : ['프론트엔드'],
       // Detail fields
       detail: editingProject?.detail || {
         overview: '',
