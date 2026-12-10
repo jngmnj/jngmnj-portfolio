@@ -44,8 +44,8 @@
     },
     "about": {
       "eyebrow": "About",
-      "title": "A frontend engineer who sees both the user and the product",
-      "description": "I understand product intent, consider the design context, and connect both through reliable code. Frontend is my core, and when needed I work on APIs and data myself. I focus on creating experiences that feel natural to understand and dependable over time.",
+      "title": "Frontend first, full-stack when needed",
+      "description": "I understand product intent and design context, and connect both through reliable code. I focus on creating experiences that feel natural to understand and dependable over time.",
       "button": "More About Me"
     },
     "skills": {
@@ -98,16 +98,16 @@
     },
     "whatIDo": {
       "eyebrow": "What I Do",
-      "title": "Not just one screen — the whole way it gets built",
+      "title": "What I take on",
       "primaryCta": "View Projects",
       "secondaryCta": "Let's work together",
       "items": [
         {
-          "label": "Frontend Engineering",
-          "headlineLine1": "Building screens is",
-          "headlineLine2": "where I start, not stop",
-          "descriptionLine1": "I set the rules with types, cut repetition with components, and check performance as I go.",
-          "descriptionLine2": "The bar is simple: leave code the next person can pick up and change.",
+          "label": "Frontend",
+          "headlineLine1": "I build screens",
+          "headlineLine2": "and polish them through",
+          "descriptionLine1": "I implement screens and state with React, Next.js, and TypeScript.",
+          "descriptionLine2": "I check responsiveness, accessibility, and performance, and leave code the next person can pick up.",
           "highlights": [
             "React · Next.js",
             "TypeScript typing",
@@ -117,10 +117,10 @@
         },
         {
           "label": "UI/UX Design",
-          "headlineLine1": "I do not just receive",
-          "headlineLine2": "designs — I shape them",
-          "descriptionLine1": "With color, spacing, and states captured as tokens, the rules hold as screens multiply.",
-          "descriptionLine2": "It gives designers and engineers one shared language to work from.",
+          "headlineLine1": "I turn design intent",
+          "headlineLine2": "into working screens",
+          "descriptionLine1": "From my time as a UI/UX designer and publisher, I capture color, spacing, and states as rules.",
+          "descriptionLine2": "It lets designers and engineers work from the same standards.",
           "highlights": [
             "Figma design system",
             "Component states",
@@ -129,11 +129,11 @@
           ]
         },
         {
-          "label": "Plan to Deploy",
-          "headlineLine1": "From planning to release,",
-          "headlineLine2": "I run the full cycle",
-          "descriptionLine1": "It starts with what and why, and ends only after checking whether it is actually used.",
-          "descriptionLine2": "The less that has to be handed off midway, the faster decisions land.",
+          "label": "Full-stack",
+          "headlineLine1": "I connect the server",
+          "headlineLine2": "and data myself",
+          "descriptionLine1": "When needed, I take on API design and integration, databases, and deployment.",
+          "descriptionLine2": "The less that has to be handed off, the faster decisions land.",
           "highlights": [
             "Requirements",
             "API design",
@@ -141,9 +141,9 @@
             "Post-launch care"
           ],
           "pipelineSteps": [
-            "Planning",
-            "Design system",
-            "Build · review",
+            "API design",
+            "Data",
+            "UI integration",
             "Deploy"
           ]
         }
