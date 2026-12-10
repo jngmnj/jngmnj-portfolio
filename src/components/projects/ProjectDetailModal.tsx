@@ -1,6 +1,7 @@
 'use client';
 
 import { FirebaseProject } from '@/types';
+import { formatProjectCategories } from '@/utils/projectCategory';
 import {
   getLocalizedList,
   getProjectDescription,
@@ -128,10 +129,10 @@ export default function ProjectDetailModal({
               </motion.button>
 
               {/* Project Content - 전체 스크롤 */}
-              <div className="max-h-[92vh] overflow-y-auto">
+              <div className="max-h-[92vh] [scrollbar-width:thin] [scrollbar-color:rgb(0_0_0/0.16)_transparent] overflow-y-auto">
                 {/* Project Header */}
                 <header className="grid min-w-0 gap-5 px-5 pt-16 pb-2 sm:px-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-8">
-                  <div className="relative h-44 overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 md:aspect-[3/2] md:h-auto">
+                  <div className="relative aspect-video overflow-hidden rounded-2xl border border-gray-100 bg-gray-50">
                     <Image
                       src={project.image || '/images/common/img_user.png'}
                       alt={title}
@@ -142,9 +143,9 @@ export default function ProjectDetailModal({
                     />
                   </div>
                   <div className="min-w-0">
-                    {project.category && (
+                    {formatProjectCategories(project.category) && (
                       <span className="mb-3 inline-block max-w-full rounded-lg bg-gray-100 px-3 py-1 text-xs font-semibold tracking-wide [overflow-wrap:anywhere] break-keep text-gray-600">
-                        {project.category}
+                        {formatProjectCategories(project.category)}
                       </span>
                     )}
                     <h1

@@ -37,6 +37,7 @@ export default function ProjectImageSlider({
           640: { slidesPerView: 2, spaceBetween: 16 },
           1024: { slidesPerView: 3, spaceBetween: 20 },
         }}
+        imageClassName="object-contain"
         mode="thumbnail"
       />
 

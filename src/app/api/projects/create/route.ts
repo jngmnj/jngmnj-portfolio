@@ -1,6 +1,7 @@
 import { Timestamp } from 'firebase-admin/firestore';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAdminDb } from '../../../../lib/firebaseAdmin';
+import { parseCategoryInput } from '../../../../utils/projectCategory';
 
 function parseJsonField<T>(value: string, fallback: T, fieldName: string): T {
   if (!value) return fallback;
@@ -28,7 +29,9 @@ export async function POST(request: NextRequest) {
     const technologies = formData.get('technologies') as string;
     const githubUrl = formData.get('githubUrl') as string;
     const liveUrl = formData.get('liveUrl') as string;
-    const category = formData.get('category') as string;
+    const categories = parseCategoryInput(formData.get('category'));
+    const realTitle = (formData.get('realTitle') as string | null) ?? '';
+    const memo = (formData.get('memo') as string | null) ?? '';
     const detail = formData.get('detail') as string;
 
     const technologiesArray = parseJsonField<string[]>(
@@ -54,12 +57,19 @@ export async function POST(request: NextRequest) {
       technologies: technologiesArray,
       githubUrl,
       liveUrl: liveUrl || '',
-      category,
+      category: categories,
       detail: detailObj,
       createdAt: createdAtTimestamp,
     };
 
-    const docRef = await getAdminDb().collection('projects').add(projectRequest);
+    const db = getAdminDb();
+    const docRef = await db.collection('projects').add(projectRequest);
+    if (realTitle || memo) {
+      await db
+        .collection('projectPrivate')
+        .doc(docRef.id)
+        .set({ realTitle, memo });
+    }
     return NextResponse.json({ id: docRef.id });
   } catch (error) {
     console.error('Error:', error);

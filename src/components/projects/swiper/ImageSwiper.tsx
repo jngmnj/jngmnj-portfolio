@@ -42,7 +42,7 @@ export default function ImageSwiper({
   showPagination = true,
   imageClassName = 'object-cover',
   containerClassName = '',
-  singleImageHeight = 'h-64 md:h-96',
+  singleImageHeight = 'aspect-video',
   mode = 'thumbnail',
 }: ImageSwiperProps) {
   // Swiper 인스턴스 설정
@@ -137,7 +137,7 @@ export default function ImageSwiper({
                 className={`relative w-full ${
                   mode === 'viewer'
                     ? 'h-full max-h-[90vh]'
-                    : `${singleImageHeight} overflow-hidden rounded-lg border border-gray-200 ${isClickable ? 'cursor-pointer' : ''}`
+                    : `${singleImageHeight} overflow-hidden rounded-lg border border-gray-200 bg-gray-50 ${isClickable ? 'cursor-pointer' : ''}`
                 }`}
                 onClick={mode === 'viewer' ? undefined : clickProps.onClick}
                 role={mode === 'viewer' ? undefined : clickProps.role}

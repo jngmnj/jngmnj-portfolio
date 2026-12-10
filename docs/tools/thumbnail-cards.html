@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Thumbnail Cards</title>
+    <style>
+      @font-face {
+        font-family: 'SUIT-Variable';
+        src: url('../../public/fonts/SUIT-Variable/SUIT-Variable.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px 24px;
+        background: #eef0f4;
+        font-family: 'SUIT-Variable', sans-serif;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 640px);
+        gap: 24px;
+        justify-content: center;
+      }
+
+      /* 카드는 1280x720 기준으로 그리고, 목록에서는 50%로 축소해 보여 준다. */
+      .card {
+        --scale: 0.5;
+        width: calc(1280px * var(--scale));
+        height: calc(720px * var(--scale));
+        overflow: hidden;
+        border-radius: 12px;
+      }
+
+      .stage {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 62%, #fff 100%);
+        transform: scale(var(--scale));
+        transform-origin: 0 0;
+      }
+
+      .copy {
+        position: absolute;
+        top: 80px;
+        left: 80px;
+        width: 400px;
+      }
+
+      .label {
+        margin: 0 0 16px;
+        color: #7a7a94;
+        font-size: 22px;
+        font-weight: 500;
+      }
+
+      h2 {
+        margin: 0;
+        color: #16162b;
+        font-size: 60px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
+
+      h2::after {
+        display: block;
+        width: 48px;
+        height: 4px;
+        margin: 32px 0 28px;
+        border-radius: 2px;
+        background: var(--accent);
+        content: '';
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        border-top: 1px solid rgb(22 22 43 / 10%);
+        color: #4b4b66;
+        font-size: 26px;
+        font-weight: 400;
+        line-height: 56px;
+      }
+
+      li:last-child {
+        border-bottom: 1px solid rgb(22 22 43 / 10%);
+      }
+
+      .shot {
+        position: absolute;
+        top: 290px;
+        left: 540px;
+        width: 800px;
+        height: 520px;
+        border: 1px solid rgb(22 22 43 / 10%);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 8px 32px rgb(22 22 43 / 10%);
+        object-fit: cover;
+        object-position: left top;
+      }
+
+      /* ?single 로 열고 #카드이름 으로 이동하면 해당 카드만 1280x720 원본 크기로 보여 캡처하기 쉽다. */
+      body.single {
+        padding: 0;
+        background: #fff;
+      }
+
+      body.single .grid {
+        display: block;
+      }
+
+      body.single .card {
+        --scale: 1;
+        display: none;
+        border-radius: 0;
+      }
+
+      body.single .card:target {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="grid">
+      <article class="card" id="cufit-ai" style="--accent:#6d4aff;--bg1:#e6e0ff;--bg2:#f9f7ff">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Frontend</p>
+            <h2>AI 학습 큐레이션<br />교육 플랫폼</h2>
+            <ul><li>채팅 역량 진단</li><li>맞춤 과정 추천</li><li>반응형 학습창</li></ul>
+          </div>
+          <img class="shot main" src="thumbnail-cards/cufit-ai.webp" alt="" />
+        </div>
+      </article>
+
+      <article class="card" id="training-card" style="--accent:#e11d48;--bg1:#ffe0e7;--bg2:#fff8f9">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Frontend</p>
+            <h2>직무교육 수강·평가<br />플랫폼</h2>
+            <ul><li>AI 과정 추천</li><li>수강신청과 결제</li><li>학습·평가 화면</li></ul>
+          </div>
+          <img class="shot main" src="thumbnail-cards/tcard.webp" alt="" />
+        </div>
+      </article>
+
+      <article class="card" id="jsp-education" style="--accent:#d9641e;--bg1:#ffe4cf;--bg2:#fff7f0">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Frontend</p>
+            <h2>JSP 기반<br />교육 서비스</h2>
+            <ul><li>강의 탐색</li><li>학습 화면</li><li>관리자 화면</li></ul>
+          </div>
+          <img class="shot main" src="https://firebasestorage.googleapis.com/v0/b/jngmnj-portfolio.appspot.com/o/projects%2Fopenknowhow-web%2F1794322373442-hzoj6ge.png?alt=media&token=b99e1ecf-96c9-4935-9121-0a22c9074ac0" alt="" />
+        </div>
+      </article>
+
+      <article class="card" id="corporate-education" style="--accent:#b97a00;--bg1:#ffefbf;--bg2:#fffaf0">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Frontend</p>
+            <h2>기업 교육<br />플랫폼</h2>
+            <ul><li>과정 탐색과 신청</li><li>의무교육 로드맵</li><li>나의 학습 현황</li></ul>
+          </div>
+          <img class="shot main" src="https://firebasestorage.googleapis.com/v0/b/jngmnj-portfolio.appspot.com/o/projects%2Fkblp%2F1794322378653-up2hlc5.png?alt=media&token=6bc8ccb6-e082-4514-93e9-1a289f580837" alt="" />
+        </div>
+      </article>
+
+      <article class="card" id="newsletter-tool" style="--accent:#1f7a4a;--bg1:#d9f0e1;--bg2:#f6fbf7">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Tool</p>
+            <h2>뉴스레터<br />제작 도구</h2>
+            <ul><li>HWP 원고 변환</li><li>미리보기 편집</li><li>메일과 게시판 출력</li></ul>
+          </div>
+          <img class="shot main" src="thumbnail-cards/letter.webp" alt="" />
+        </div>
+      </article>
+
+      <article class="card" id="company-website" style="--accent:#0f8f7e;--bg1:#d2f2ec;--bg2:#f3fcfa">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Frontend</p>
+            <h2>기업 홈페이지<br />이전</h2>
+            <ul><li>구축 사례 필터</li><li>무한 스크롤</li><li>문의 동선</li></ul>
+          </div>
+          <img class="shot main" src="thumbnail-cards/website.webp" alt="" />
+        </div>
+      </article>
+
+      <article class="card" id="portfolio" style="--accent:#0b8fc2;--bg1:#d6f0fb;--bg2:#f4fbfe">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Personal</p>
+            <h2>jngmnj<br />포트폴리오</h2>
+            <ul><li>반응형 레이아웃</li><li>한국어와 영어 지원</li><li>프로젝트 관리자</li></ul>
+          </div>
+          <img class="shot main" src="thumbnail-cards/portfolio.webp" alt="" />
+        </div>
+      </article>
+
+      <article class="card" id="lms-qna" style="--accent:#3b5bdb;--bg1:#dce4ff;--bg2:#f5f7ff">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Team project</p>
+            <h2>AI 자동 응답<br />통합교육 플랫폼(LMS)</h2>
+            <ul><li>질의응답 화면</li><li>AI 자동 응답</li><li>챗봇 연동</li></ul>
+          </div>
+          <img class="shot main" src="thumbnail-cards/lms-qna.webp" alt="" />
+        </div>
+      </article>
+
+      <article class="card" id="boardque" style="--accent:#d6338a;--bg1:#ffdeef;--bg2:#fff6fa">
+        <div class="stage">
+          <div class="copy">
+            <p class="label">Team project</p>
+            <h2>보드게임 플랫폼<br />보드큐</h2>
+            <ul><li>조건 기반 추천</li><li>리뷰와 평점</li><li>필터 검색</li></ul>
+          </div>
+          <img class="shot main" src="https://firebasestorage.googleapis.com/v0/b/jngmnj-portfolio.appspot.com/o/projects%2Fboardque%2Fdetail-01.webp?alt=media&token=2a788598-dd15-4d97-92b0-00d8e44bff2e" alt="" />
+        </div>
+      </article>
+    </main>
+    <script>
+      if (location.search === '?single') document.body.classList.add('single');
+    </script>
+  </body>
+</html>

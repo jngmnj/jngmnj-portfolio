@@ -22,13 +22,13 @@ const pageCopy: Record<Locale, Record<OgPage, PageCopy>> = {
     home: {
       title: '지정민 | Frontend Engineer',
       description:
-        '사용자 경험을 고민하며 제품을 만드는 프론트엔드 엔지니어 지정민입니다.',
+        '사용자 경험을 고민하며 제품을 만드는 프론트엔드 중심의 풀스택 엔지니어 지정민입니다.',
       label: 'PORTFOLIO',
     },
     about: {
       title: '소개 | 지정민',
       description:
-        '프론트엔드 엔지니어 지정민의 경험과 강점, 기술 역량을 소개합니다.',
+        '프론트엔드 중심, 필요하면 풀스택까지 다루는 지정민의 경험과 강점, 기술 역량을 소개합니다.',
       label: 'ABOUT',
     },
     projects: {
@@ -81,13 +81,13 @@ const pageCopy: Record<Locale, Record<OgPage, PageCopy>> = {
     home: {
       title: 'Jungmin Ji | Frontend Engineer',
       description:
-        'Frontend engineer building thoughtful products around the user experience.',
+        'Frontend-first, full-stack-capable engineer building thoughtful products around the user experience.',
       label: 'PORTFOLIO',
     },
     about: {
       title: 'About | Jungmin Ji',
       description:
-        'Explore my experience, strengths, and skills as a frontend engineer.',
+        'Explore my experience, strengths, and skills as a frontend-first, full-stack-capable engineer.',
       label: 'ABOUT',
     },
     projects: {

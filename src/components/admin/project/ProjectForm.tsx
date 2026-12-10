@@ -8,6 +8,7 @@ import ProjectFormTechnologies from '@/components/admin/project/ProjectFormTechn
 import ProjectFormUrls from '@/components/admin/project/ProjectFormUrls';
 import Button from '@/components/common/Button';
 import { FirebaseProject } from '@/types';
+import { getProjectCategories } from '@/utils/projectCategory';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -32,13 +33,17 @@ export default function ProjectForm({
       isPublic: editingProject?.isPublic !== false,
       title: editingProject?.title || '',
       titleEn: editingProject?.titleEn || '',
+      realTitle: editingProject?.realTitle || '',
+      memo: editingProject?.memo || '',
       description: editingProject?.description || '',
       descriptionEn: editingProject?.descriptionEn || '',
       image: editingProject?.image || '',
       technologies: editingProject?.technologies || [],
       githubUrl: editingProject?.githubUrl || '',
       liveUrl: editingProject?.liveUrl || '',
-      category: editingProject?.category || 'Web Development',
+      category: getProjectCategories(editingProject?.category).length
+        ? getProjectCategories(editingProject?.category)
+        : ['Web Development'],
       // Detail fields
       detail: editingProject?.detail || {
         overview: '',
@@ -73,6 +78,8 @@ export default function ProjectForm({
       formDataToSend.append('isPublic', String(data.isPublic !== false));
       formDataToSend.append('title', data.title || '');
       formDataToSend.append('titleEn', data.titleEn || '');
+      formDataToSend.append('realTitle', data.realTitle || '');
+      formDataToSend.append('memo', data.memo || '');
       formDataToSend.append('description', data.description || '');
       formDataToSend.append('descriptionEn', data.descriptionEn || '');
       formDataToSend.append('image', data.image || '');
@@ -82,7 +89,10 @@ export default function ProjectForm({
       );
       formDataToSend.append('githubUrl', data.githubUrl || '');
       formDataToSend.append('liveUrl', data.liveUrl || '');
-      formDataToSend.append('category', data.category || '');
+      formDataToSend.append(
+        'category',
+        JSON.stringify(getProjectCategories(data.category))
+      );
       formDataToSend.append('detail', JSON.stringify(data.detail || {}));
 
       // 수정 모드일 때는 PUT, 생성 모드일 때는 POST
@@ -144,7 +154,7 @@ export default function ProjectForm({
               <input
                 type="checkbox"
                 {...methods.register('isPublic')}
-                className="size-4 cursor-pointer accent-seagull-500"
+                className="accent-seagull-500 size-4 cursor-pointer"
               />
               프로젝트 공개
             </label>

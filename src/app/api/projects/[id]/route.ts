@@ -1,6 +1,7 @@
 import { Timestamp } from 'firebase-admin/firestore';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAdminDb } from '../../../../lib/firebaseAdmin';
+import { parseCategoryInput } from '../../../../utils/projectCategory';
 
 function parseJsonField<T>(value: string, fallback: T, fieldName: string): T {
   if (!value) return fallback;
@@ -32,7 +33,9 @@ export async function PUT(
     const technologies = formData.get('technologies') as string;
     const githubUrl = formData.get('githubUrl') as string;
     const liveUrl = formData.get('liveUrl') as string;
-    const category = formData.get('category') as string;
+    const categories = parseCategoryInput(formData.get('category'));
+    const realTitle = formData.get('realTitle');
+    const memo = formData.get('memo');
     const detail = formData.get('detail') as string;
 
     const technologiesArray = parseJsonField<string[]>(
@@ -58,12 +61,25 @@ export async function PUT(
       technologies: technologiesArray,
       githubUrl,
       liveUrl: liveUrl || '',
-      category,
+      category: categories,
       detail: detailObj,
       updatedAt: updatedAtTimestamp,
     };
 
-    await getAdminDb().collection('projects').doc(id).update(projectUpdate);
+    const db = getAdminDb();
+    await db.collection('projects').doc(id).update(projectUpdate);
+    if (typeof realTitle === 'string' || typeof memo === 'string') {
+      await db
+        .collection('projectPrivate')
+        .doc(id)
+        .set(
+          {
+            ...(typeof realTitle === 'string' ? { realTitle } : {}),
+            ...(typeof memo === 'string' ? { memo } : {}),
+          },
+          { merge: true }
+        );
+    }
 
     return NextResponse.json({
       id,
@@ -88,7 +104,9 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    await getAdminDb().collection('projects').doc(id).delete();
+    const db = getAdminDb();
+    await db.collection('projects').doc(id).delete();
+    await db.collection('projectPrivate').doc(id).delete();
 
     return NextResponse.json({
       id,
