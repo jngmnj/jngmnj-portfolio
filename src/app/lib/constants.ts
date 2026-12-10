@@ -86,5 +86,5 @@ export const TECH_STACK_CATEGORIES = [
 export const PROJECT_CATEGORIES = [
   '프론트엔드',
   '풀스택',
-  'DESIGN',
+  '디자인',
 ] as const;
