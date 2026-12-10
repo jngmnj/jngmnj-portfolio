@@ -8,7 +8,7 @@
   "language": { "select": "Select language" },
   "metadata": {
     "title": "Jungmin Ji | Frontend Engineer",
-    "description": "Portfolio of Jungmin Ji, frontend engineer.",
+    "description": "Portfolio of Jungmin Ji, a frontend-first engineer who also works full-stack.",
     "siteName": "Jungmin Ji Portfolio"
   },
   "home": {
@@ -215,11 +215,11 @@
   },
   "about": {
     "intro": {
-      "tag": "Frontend Engineer",
+      "tag": "Frontend · Full-stack",
       "greetingLine1": "Hello,",
       "greetingLine2": "I’m Jungmin Ji.",
       "headline": "I constantly strive to build products with better user experiences.",
-      "desc1": "With frontend/back-end training and UI/UX design, publishing, and planning experience, I collaborate flexibly across development, design, and planning.",
+      "desc1": "With frontend/back-end training and UI/UX design, publishing, and planning experience, I collaborate flexibly across development, design, and planning. Frontend is my core, and when needed I build the server and data side as full-stack.",
       "desc2": "I lead projects from planning to deployment, contributing beyond implementation to raise product quality.",
       "resume": "Download Resume",
       "openToWork": "Open to Work",

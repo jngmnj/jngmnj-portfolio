@@ -1,7 +1,7 @@
 {
   "name": "Jungmin Ji - Frontend Engineer Portfolio",
   "short_name": "jngmnj Portfolio",
-  "description": "프론트엔드 엔지니어 지정민의 포트폴리오 웹사이트입니다.",
+  "description": "프론트엔드 중심, 필요하면 풀스택까지 다루는 엔지니어 지정민의 포트폴리오 웹사이트입니다.",
   "icons": [
     {
       "src": "/favicon/android-chrome-192x192.png",

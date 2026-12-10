@@ -8,7 +8,7 @@
   "language": { "select": "언어 선택" },
   "metadata": {
     "title": "지정민 | Frontend Engineer",
-    "description": "프론트엔드 엔지니어 지정민의 포트폴리오입니다.",
+    "description": "프론트엔드 중심, 필요하면 풀스택까지 다루는 엔지니어 지정민의 포트폴리오입니다.",
     "siteName": "지정민 Portfolio"
   },
   "home": {
@@ -210,11 +210,11 @@
   },
   "about": {
     "intro": {
-      "tag": "Frontend Engineer",
+      "tag": "Frontend · Full-stack",
       "greetingLine1": "안녕하세요,",
       "greetingLine2": "지정민입니다.",
       "headline": "사용자 경험이 더 좋은 프로덕트를 구현하기위해 끊임없이 고민합니다.",
-      "desc1": "프론트엔드, 백엔드 개발과정 수료와 UI/UX 디자인·퍼블리싱·기획 경험을 결합하여, 개발–디자인–기획 간의 유연한 협업 역량을 가지고있습니다.",
+      "desc1": "프론트엔드, 백엔드 개발과정 수료와 UI/UX 디자인·퍼블리싱·기획 경험을 결합하여, 개발–디자인–기획 간의 유연한 협업 역량을 가지고있습니다. 프론트엔드를 중심으로, 필요하면 서버와 데이터까지 풀스택으로 개발합니다.",
       "desc2": "이를 통해 서비스의 기획부터 배포까지 전 과정을 주도적으로 이끌며, 단순 구현을 넘어 프로덕트 완성도를 높이는 데 기여하고 있습니다.",
       "resume": "이력서 다운로드",
       "openToWork": "Open to Work",
