@@ -80,7 +80,7 @@ const ProjectCard = ({ project, openModal, href }: ProjectCardProps) => {
       <div className="flex flex-1 flex-col px-4 pt-2 pb-4 sm:px-5 sm:pb-5">
         <div className="mb-2 flex items-center gap-3">
           <span className="text-[11px] font-semibold tracking-[0.08em] break-keep text-gray-400 uppercase">
-            {formatProjectCategories(project.category)}
+            {formatProjectCategories(project.category, i18n.language)}
           </span>
         </div>
 

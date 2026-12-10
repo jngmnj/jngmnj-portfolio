@@ -29,4 +29,17 @@ describe('projectCategory', () => {
     expect(parseCategoryInput('[oops')).toEqual([]);
     expect(parseCategoryInput(null)).toEqual([]);
   });
+
+  it('labels known categories in English only for English locales', () => {
+    const value = ['프론트엔드', '풀스택', '디자인', '기타'];
+    expect(formatProjectCategories(value, 'en')).toBe(
+      'Frontend · Full-stack · Design · 기타'
+    );
+    expect(formatProjectCategories(value, 'ko')).toBe(
+      '프론트엔드 · 풀스택 · 디자인 · 기타'
+    );
+    expect(formatProjectCategories(value)).toBe(
+      '프론트엔드 · 풀스택 · 디자인 · 기타'
+    );
+  });
 });
