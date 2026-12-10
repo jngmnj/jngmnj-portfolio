@@ -65,7 +65,7 @@ const myData: AboutTab[] = [
       {
         startDate: '2026.03',
         endDate: '재직 중',
-        title: 'Frontend Developer',
+        title: 'Frontend · Full-stack Developer',
         list: ['포도소프트웨어'],
       },
       {
