@@ -20,7 +20,7 @@ const DELETE_SPEED = 30;
 const PAUSE_TIME = 1500;
 
 const RESUME_URL =
-  'https://drive.google.com/file/d/1opn0TUVKUemECGX0Na7KUPyrDVm8hnB6/view?usp=drive_link';
+  'https://drive.google.com/file/d/1BlhoLlrv64QingGIwoNqfnMnAOql6XPH/view?usp=sharing';
 
 const SOCIAL_ICONS: Record<SocialIconKey, IconType> = {
   github: IoLogoGithub,

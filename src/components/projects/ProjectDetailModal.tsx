@@ -256,7 +256,10 @@ export default function ProjectDetailModal({
                                 {t('projects_modal.end')}
                               </span>
                               <span className="text-sm font-semibold text-gray-800">
-                                {project.detail?.timeline?.endDate || '-'}
+                                {project.detail?.timeline?.endDate ||
+                                  (project.detail?.timeline?.startDate
+                                    ? t('projects_modal.ongoing')
+                                    : '-')}
                               </span>
                             </div>
                             <div className="flex items-center justify-between gap-4">
