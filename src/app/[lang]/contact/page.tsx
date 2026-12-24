@@ -43,8 +43,8 @@ export default async function ContactPage({
       icon: MdEmail,
       title: contact.info.email,
       content: (
-        <Link className="link-text" href="mailTo:jngmnj4@gmail.com">
-          jngmnj4@gmail.com
+        <Link className="link-text" href="mailTo:jnmgnj4@gmail.com">
+          jnmgnj4@gmail.com
         </Link>
       ),
     },

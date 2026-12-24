@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { LuArrowRight, LuCheck, LuMail } from 'react-icons/lu';
 
 // about.experience 프로필에 적힌 연락용 메일 주소와 같은 값을 쓴다.
-const CONTACT_EMAIL = 'jngmnj4@gmail.com';
+const CONTACT_EMAIL = 'jnmgnj4@gmail.com';
 
 export default function ScrollSnapWrapper({
   settings,

@@ -101,7 +101,7 @@ const myData: AboutTab[] = [
       },
       {
         startDate: '2019.10',
-        endDate: '2021.05',
+        endDate: '2020.05',
         title: 'JAVA/Spring 개발자 양성과정',
         list: ['코리아IT아카데미'],
       },
@@ -131,7 +131,7 @@ const myData: AboutTab[] = [
         icon: 'IoLogoJavascript',
       },
       {
-        title: 'Typecript',
+        title: 'TypeScript',
         icon: 'SiTypescript',
       },
       {
@@ -163,11 +163,11 @@ const myData: AboutTab[] = [
       },
       {
         label: 'Experience',
-        value: '5+ years',
+        value: '4+ years',
       },
       {
         label: 'Email',
-        value: 'jngmnj4@gmail.com',
+        value: 'jnmgnj4@gmail.com',
       },
       {
         label: 'Freelance',
@@ -180,7 +180,7 @@ const myData: AboutTab[] = [
       {
         label: 'Experience',
         value: [
-          '2025.09 AWS Developer Q Hackathon',
+          '2025.10 AWS Developer Q Hackathon',
           '2025.06 ~ 2025.08 모던 자바스크립트 딥다이브 스터디',
           '2015.06 ~ 2015.07 FISEP 장학생 하계연수 (미국 캘리포니아 UC Irvine)',
         ],
