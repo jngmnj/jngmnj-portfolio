@@ -126,7 +126,7 @@ export default function IntroductionSection() {
               transition={{ duration: 0.2 }}
             >
               <Link
-                href="https://drive.google.com/file/d/1opn0TUVKUemECGX0Na7KUPyrDVm8hnB6/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1BlhoLlrv64QingGIwoNqfnMnAOql6XPH/view?usp=sharing"
                 target="_blank"
                 className="bg-seagull-500 hover:bg-seagull-600 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl sm:px-7 sm:py-3 sm:text-base"
               >
