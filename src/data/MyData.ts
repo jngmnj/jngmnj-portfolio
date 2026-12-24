@@ -70,7 +70,7 @@ const myData: AboutTab[] = [
       },
       {
         startDate: '2023.01',
-        endDate: '2025.03',
+        endDate: '2025.02',
         title: 'UIUX Designer / Publisher',
         list: ['코어소프트'],
       },
