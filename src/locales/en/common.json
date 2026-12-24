@@ -309,7 +309,7 @@
             },
             {
               "startDate": "2019.10",
-              "endDate": "2021.05",
+              "endDate": "2020.05",
               "title": "JAVA/Spring Developer Training",
               "list": ["Korea IT Academy"]
             },
@@ -329,7 +329,7 @@
             { "title": "Figma", "icon": "FaFigma" },
             { "title": "Html5", "icon": "FaHtml5" },
             { "title": "Javascript", "icon": "IoLogoJavascript" },
-            { "title": "Typecript", "icon": "SiTypescript" },
+            { "title": "TypeScript", "icon": "SiTypescript" },
             { "title": "CSS3", "icon": "FaCss3" },
             { "title": "React", "icon": "FaReact" },
             { "title": "Nextjs", "icon": "RiNextjsFill" },
@@ -342,14 +342,14 @@
           "description": "",
           "content": [
             { "label": "Name", "value": "Jungmin Ji" },
-            { "label": "Experience", "value": "5+ years" },
-            { "label": "Email", "value": "jngmnj4@gmail.com" },
+            { "label": "Experience", "value": "4+ years" },
+            { "label": "Email", "value": "jnmgnj4@gmail.com" },
             { "label": "Freelance", "value": "Available" },
             { "label": "Languages", "value": "Korean, English, Japanese" },
             {
               "label": "Experience",
               "value": [
-                "2025.09 AWS Developer Q Hackathon",
+                "2025.10 AWS Developer Q Hackathon",
                 "2025.06 ~ 2025.08 Modern JavaScript Deep Dive Study",
                 "2015.06 ~ 2015.07 FISEP Summer Program (UC Irvine, CA)"
               ]
@@ -405,6 +405,7 @@
     "start": "Start date:",
     "end": "End date:",
     "duration": "Duration:",
+    "ongoing": "Ongoing",
     "team_info": "Team Info",
     "team_size": "Team Size",
     "team_unit": "members",
